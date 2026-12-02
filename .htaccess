@@ -1,0 +1,73 @@
+# Sistema Web para la Gestion de un Minimarket
+# Reglas de URLs amigables
+
+RewriteEngine On
+RewriteBase /MINIMARKET/
+
+Options -Indexes
+
+# Carga multiple de archivos: 10 archivos de hasta 5 MB caben en un solo envio
+<IfModule mod_php.c>
+    php_value post_max_size 64M
+    php_value upload_max_filesize 8M
+    php_value max_file_uploads 20
+</IfModule>
+
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+# Paginas de error personalizadas
+ErrorDocument 403 /MINIMARKET/errors/403.php
+ErrorDocument 404 /MINIMARKET/errors/404.php
+ErrorDocument 405 /MINIMARKET/errors/405.php
+
+# Solo se aceptan los metodos que usa el sistema
+RewriteCond %{REQUEST_METHOD} !^(GET|POST|HEAD)$
+RewriteRule .* - [R=405,L]
+
+# Bloquear acceso directo a archivos y carpetas internas
+RewriteRule ^(\.env|\.env\.example|\.gitignore|composer\.json|composer\.lock|package\.json|package-lock\.json|README\.md) - [F,L]
+RewriteRule ^(database|models|controllers|middleware|components|lib|vendor|\.git)/ - [F,L]
+RewriteRule ^errors/_.*\.php$ - [F,L]
+
+# Comprobantes PDF y backups solo se entregan a traves de los controladores
+# (que validan el rol); el acceso directo por URL queda bloqueado.
+RewriteRule ^storage/ - [F,L]
+
+# Paginas publicas
+RewriteRule ^nosotros/?$ pages/nosotros.php [QSA,L]
+RewriteRule ^tienda/?$ pages/tienda.php [QSA,L]
+RewriteRule ^galeria/?$ pages/galeria.php [QSA,L]
+RewriteRule ^contacto/?$ pages/contacto.php [QSA,L]
+
+# Autenticacion
+RewriteRule ^login/?$ pages/login.php [QSA,L]
+RewriteRule ^logout/?$ pages/logout.php [QSA,L]
+RewriteRule ^recuperar/?$ pages/recuperar.php [QSA,L]
+RewriteRule ^restablecer/?$ pages/restablecer.php [QSA,L]
+RewriteRule ^confirmar-correo/?$ pages/confirmar_correo.php [QSA,L]
+RewriteRule ^mi-cuenta/?$ pages/mi_cuenta.php [QSA,L]
+RewriteRule ^acceso-denegado/?$ pages/acceso_denegado.php [QSA,L]
+
+# Modulos principales
+RewriteRule ^dashboard/?$ pages/dashboard.php [QSA,L]
+RewriteRule ^pos/?$ pages/pos.php [QSA,L]
+RewriteRule ^productos/?$ pages/productos.php [QSA,L]
+RewriteRule ^categorias/?$ pages/categorias.php [QSA,L]
+RewriteRule ^inventario/?$ pages/inventario.php [QSA,L]
+RewriteRule ^clientes/?$ pages/clientes.php [QSA,L]
+RewriteRule ^ventas/?$ pages/ventas.php [QSA,L]
+RewriteRule ^venta/([0-9]+)/?$ pages/detalle_venta.php?id=$1 [QSA,L]
+RewriteRule ^comprobante/([0-9]+)/?$ pages/comprobante.php?id=$1 [QSA,L]
+RewriteRule ^reportes/?$ pages/reportes.php [QSA,L]
+RewriteRule ^usuarios/?$ pages/usuarios.php [QSA,L]
+RewriteRule ^backups/?$ pages/backups.php [QSA,L]
+RewriteRule ^archivos/?$ pages/archivos.php [QSA,L]
+RewriteRule ^configuracion/?$ pages/configuracion.php [QSA,L]
+RewriteRule ^exportar/?$ pages/exportar.php [QSA,L]
+
+# Endpoints internos (JSON) usados por el punto de venta
+RewriteRule ^api/([a-z_]+)/?$ api/$1.php [QSA,L]

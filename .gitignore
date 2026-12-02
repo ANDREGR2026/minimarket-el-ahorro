@@ -1,0 +1,16 @@
+.env
+vendor/
+node_modules/
+storage/backups/*
+!storage/backups/.gitkeep
+storage/comprobantes/*
+!storage/comprobantes/.gitkeep
+storage/tmp/*
+*.log
+Thumbs.db
+desktop.ini
+~$*
+storage/archivos/imagenes/*
+!storage/archivos/imagenes/.gitkeep
+storage/archivos/documentos/*
+!storage/archivos/documentos/.gitkeep

@@ -1,0 +1,33 @@
+/* Ajustes de jQuery DataTables para que respete el estilo del sistema */
+#tabla-productos_wrapper { font-size: .875rem; color: #475569; }
+#tabla-productos_wrapper .dt-paging .dt-paging-button { border-radius: .5rem; color: #475569 !important; }
+#tabla-productos_wrapper .dt-paging .dt-paging-button.current,
+#tabla-productos_wrapper .dt-paging .dt-paging-button.current:hover {
+    background: #257aeb !important; border-color: #257aeb !important; color: #fff !important;
+}
+#tabla-productos_wrapper .dt-paging .dt-paging-button.disabled { opacity: .4; }
+#tabla-productos.dataTable > thead > tr > th,
+#tabla-productos.dataTable > tbody > tr > td { vertical-align: middle; }
+#tabla-productos.dataTable > thead > tr > th { border-bottom: 1px solid #e2e8f0; }
+#tabla-productos.dataTable > tbody > tr > td { border-bottom: 1px solid #f1f5f9; }
+#tabla-productos.dataTable.no-footer { border-bottom: 0; }
+#tabla-productos .badge-verde, #tabla-productos .badge-rojo { white-space: nowrap; }
+#tabla-productos thead th.text-right { text-align: right; }
+#tabla-productos thead th.text-center { text-align: center; }
+#tabla-productos thead th.text-right, #tabla-productos thead th.text-center { padding-right: 1.6rem; }
+#tabla-productos tbody td:first-child { min-width: 16rem; }
+#tabla-productos thead th { white-space: nowrap; }
+#tabla-productos_wrapper .dt-paging .dt-paging-button:hover:not(.current):not(.disabled) {
+    background: #f1f5f9 !important; border-color: #e2e8f0 !important; color: #1e293b !important;
+}
+#tabla-productos_wrapper .dt-length { display: flex; align-items: center; gap: .5rem; }
+#tabla-productos_wrapper .dt-length .select-envoltura { width: 5rem; }
+#tabla-productos_wrapper .dt-search { display: flex; align-items: center; gap: .5rem; }
+#tabla-productos_wrapper .dt-search input.campo { width: 16rem; margin-left: 0; }
+#tabla-productos_wrapper .dt-length label, #tabla-productos_wrapper .dt-search label { display: inline-flex; align-items: center; gap: .5rem; margin: 0; }
+#tabla-productos_wrapper .dt-length .select-envoltura { display: inline-block; }
+#tabla-productos_wrapper .dt-search input.campo { width: 15rem; }
+#tabla-productos_wrapper .dt-length select { position: absolute; opacity: 0; pointer-events: none; width: 0; height: 0; border: 0; padding: 0; margin: 0; }
+#tabla-productos_wrapper .dt-search input.campo { border: 1px solid #cbd5e1; border-radius: .5rem; background: #fff; padding: .5rem .75rem; margin-left: 0; }
+#tabla-productos_wrapper .dt-length .select-envoltura.dt-input { border: 0; padding: 0; background: none; }
+#tabla-productos_wrapper .dt-search input.campo { box-shadow: none; }
